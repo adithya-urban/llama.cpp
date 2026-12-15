@@ -10,7 +10,8 @@
 		SettingsChatImportExportTab,
 		SettingsChatMobileHeader,
 		SettingsChatVoiceTab,
-		SettingsHuggingFaceAccount
+		SettingsHuggingFaceAccount,
+		SettingsResetButton
 	} from '#lib/components/app/settings/index.ts';
 	import SettingsGroup from '#lib/components/app/settings/SettingsGroup.svelte';
 	import type { SettingsFieldGroup } from '#lib/constants/index.ts';
@@ -452,6 +453,12 @@
 				<SettingsHuggingFaceAccount />
 
 				<SettingsChatImportExportTab parts={['export', 'import']} />
+
+				{#if settingsStore.hasCustomSettings}
+					<div class="flex justify-end">
+						<SettingsResetButton />
+					</div>
+				{/if}
 
 				<!-- the switch that brings the rest of the settings goes last, at the very bottom, under
 				     a line so it does not read as part of the list -->
